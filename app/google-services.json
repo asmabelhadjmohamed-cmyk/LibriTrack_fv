@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "814718994361",
+    "firebase_url": "https://libritrack-55c60-default-rtdb.firebaseio.com",
+    "project_id": "libritrack-55c60",
+    "storage_bucket": "libritrack-55c60.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:814718994361:android:987886c9b7a9ae87e39868",
+        "android_client_info": {
+          "package_name": "com.example.libritrack"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDHmdhuXUi0Ih7HmrG9ycWzY-e9y_i9B7w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

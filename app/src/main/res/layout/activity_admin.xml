@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="#0f172a">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Admin Panel"
+        android:textSize="24sp"
+        android:textColor="#06b6d4"
+        android:textStyle="bold"
+        android:layout_marginBottom="32dp" />
+
+    <EditText
+        android:id="@+id/deskIdInput"
+        android:hint="Desk ID"
+        android:textColor="#ffffff"
+        android:textColorHint="#888"
+        android:backgroundTint="#06b6d4"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp" />
+
+    <Spinner
+        android:id="@+id/librarySpinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:backgroundTint="#06b6d4" />
+
+    <Button
+        android:id="@+id/addDeskBtn"
+        android:text="Add Desk"
+        android:backgroundTint="#06b6d4"
+        android:textColor="#0f172a"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/removeDeskBtn"
+        android:text="Remove Desk"
+        android:backgroundTint="#06b6d4"
+        android:textColor="#0f172a"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="32dp" />
+
+    <Button
+        android:id="@+id/viewStatsBtn"
+        android:text="View Statistics"
+        android:backgroundTint="#06b6d4"
+        android:textColor="#0f172a"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>
+

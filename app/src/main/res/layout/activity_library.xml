@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#0f172a">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select Library"
+        android:textSize="24sp"
+        android:textColor="#06b6d4"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp" />
+
+    <ListView
+        android:id="@+id/libraryList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#1e293b"
+        android:divider="#06b6d4"
+        android:dividerHeight="1dp" />
+
+    <Button
+        android:id="@+id/adminBtn"
+        android:text="Admin Panel"
+        android:backgroundTint="#06b6d4"
+        android:textColor="#0f172a"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/logoutBtn"
+        android:text="Logout"
+        android:backgroundTint="#06b6d4"
+        android:textColor="#0f172a"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>

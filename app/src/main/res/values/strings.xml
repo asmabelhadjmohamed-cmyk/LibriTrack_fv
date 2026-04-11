@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Libritrack</string>
+    <string-array name="levels_array">
+        <item>Select Level</item>
+        <item>Licence</item>
+        <item>Prepa</item>
+        <item>Cycle</item>
+        <item>Mastere</item>
+        <item>Doctorat</item>
+    </string-array>
+    <string-array name="duration_array">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+</resources>
