@@ -1,0 +1,59 @@
+# Firestore Test Data Setup Complete ✓
+
+## Files Created
+
+1. **firestore_sample_data.json** - Complete sample data in JSON format
+2. **FIRESTORE_SAMPLE_DATA_GUIDE.md** - Comprehensive guide with import methods
+3. **QUICK_REFERENCE.md** - Quick reference tables and test scenarios
+4. **import_sample_data.py** - Python script for importing data
+5. **TestDataHelper.kt** - Kotlin helper class for in-app data management
+
+## Quick Start
+
+### Option 1: Manual Firebase Console (Simplest)
+1. Go to https://console.firebase.google.com/
+2. Open project "libritrack-55c60"
+3. Create collections: users, libraries, desks, reservations
+4. Copy data from firestore_sample_data.json
+
+### Option 2: Use Kotlin Helper (Recommended)
+Add this to your Activity:
+```kotlin
+val db = FirebaseFirestore.getInstance()
+TestDataHelper.populateTestData(db) { success ->
+    Toast.makeText(this, if (success) "Done!" else "Error", Toast.LENGTH_SHORT).show()
+}
+```
+
+### Option 3: Python Script
+```bash
+pip install firebase-admin
+python3 import_sample_data.py  # Update service account key path
+```
+
+## Data Overview
+
+- **6 Users** (5 students + 1 admin)
+- **4 Libraries** (Licence, Mastere, Doctorat, Prepa)
+- **13 Desks** (Various statuses: free, occupied, reserved)
+- **8 Reservations** (Mix of active, completed, cancelled)
+
+## Sample Test Credentials
+
+- Email: ahmed.ben@university.edu (Licence, student)
+- Email: admin@library.university.edu (admin)
+
+## Next Steps
+
+1. Choose an import method above
+2. Add test data to Firestore
+3. Test your app features
+4. Use TestDataHelper.clearTestData() to reset between test cycles
+
+## Notes
+
+- TestDataHelper.kt is already in your project
+- All dates are set around 2026-04-15
+- Modify IDs and values as needed for your tests
+- For production, use proper authentication and security rules
+

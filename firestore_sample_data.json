@@ -1,0 +1,216 @@
+{
+  "users": [
+    {
+      "userId": "user001",
+      "email": "ahmed.ben@university.edu",
+      "level": "Licence",
+      "role": "student"
+    },
+    {
+      "userId": "user002",
+      "email": "fatima.khal@university.edu",
+      "level": "Mastere",
+      "role": "student"
+    },
+    {
+      "userId": "user003",
+      "email": "sara.med@university.edu",
+      "level": "Cycle",
+      "role": "student"
+    },
+    {
+      "userId": "user004",
+      "email": "karim.ali@university.edu",
+      "level": "Doctorat",
+      "role": "student"
+    },
+    {
+      "userId": "admin001",
+      "email": "admin@library.university.edu",
+      "level": "Licence",
+      "role": "admin"
+    },
+    {
+      "userId": "user005",
+      "email": "mariam.tz@university.edu",
+      "level": "Prepa",
+      "role": "student"
+    }
+  ],
+  "libraries": [
+    {
+      "libraryId": "lib001",
+      "name": "Main Library - Licence Wing",
+      "level": "Licence",
+      "closingHour": 18
+    },
+    {
+      "libraryId": "lib002",
+      "name": "Advanced Studies Library - Mastere Wing",
+      "level": "Mastere",
+      "closingHour": 20
+    },
+    {
+      "libraryId": "lib003",
+      "name": "Research Library - Doctorat Wing",
+      "level": "Doctorat",
+      "closingHour": 22
+    },
+    {
+      "libraryId": "lib004",
+      "name": "Preparation Library - Prepa Wing",
+      "level": "Prepa",
+      "closingHour": 17
+    }
+  ],
+  "desks": [
+    {
+      "deskId": "desk_lib001_001",
+      "libraryId": "lib001",
+      "status": "free"
+    },
+    {
+      "deskId": "desk_lib001_002",
+      "libraryId": "lib001",
+      "status": "occupied"
+    },
+    {
+      "deskId": "desk_lib001_003",
+      "libraryId": "lib001",
+      "status": "reserved"
+    },
+    {
+      "deskId": "desk_lib001_004",
+      "libraryId": "lib001",
+      "status": "free"
+    },
+    {
+      "deskId": "desk_lib001_005",
+      "libraryId": "lib001",
+      "status": "free"
+    },
+    {
+      "deskId": "desk_lib002_001",
+      "libraryId": "lib002",
+      "status": "free"
+    },
+    {
+      "deskId": "desk_lib002_002",
+      "libraryId": "lib002",
+      "status": "occupied"
+    },
+    {
+      "deskId": "desk_lib002_003",
+      "libraryId": "lib002",
+      "status": "free"
+    },
+    {
+      "deskId": "desk_lib002_004",
+      "libraryId": "lib002",
+      "status": "reserved"
+    },
+    {
+      "deskId": "desk_lib003_001",
+      "libraryId": "lib003",
+      "status": "free"
+    },
+    {
+      "deskId": "desk_lib003_002",
+      "libraryId": "lib003",
+      "status": "occupied"
+    },
+    {
+      "deskId": "desk_lib004_001",
+      "libraryId": "lib004",
+      "status": "free"
+    },
+    {
+      "deskId": "desk_lib004_002",
+      "libraryId": "lib004",
+      "status": "free"
+    }
+  ],
+  "reservations": [
+    {
+      "reservationId": "res001",
+      "userId": "user001",
+      "deskId": "desk_lib001_003",
+      "date": "2026-04-15",
+      "startTime": "09:00",
+      "duration": 3,
+      "status": "active",
+      "checkIn": true
+    },
+    {
+      "reservationId": "res002",
+      "userId": "user002",
+      "deskId": "desk_lib002_004",
+      "date": "2026-04-15",
+      "startTime": "14:00",
+      "duration": 4,
+      "status": "active",
+      "checkIn": false
+    },
+    {
+      "reservationId": "res003",
+      "userId": "user003",
+      "deskId": "desk_lib001_001",
+      "date": "2026-04-16",
+      "startTime": "10:00",
+      "duration": 2,
+      "status": "active",
+      "checkIn": false
+    },
+    {
+      "reservationId": "res004",
+      "userId": "user004",
+      "deskId": "desk_lib003_001",
+      "date": "2026-04-15",
+      "startTime": "16:00",
+      "duration": 5,
+      "status": "active",
+      "checkIn": true
+    },
+    {
+      "reservationId": "res005",
+      "userId": "user001",
+      "deskId": "desk_lib001_002",
+      "date": "2026-04-14",
+      "startTime": "08:00",
+      "duration": 3,
+      "status": "completed",
+      "checkIn": true
+    },
+    {
+      "reservationId": "res006",
+      "userId": "user005",
+      "deskId": "desk_lib004_001",
+      "date": "2026-04-17",
+      "startTime": "15:00",
+      "duration": 2,
+      "status": "active",
+      "checkIn": false
+    },
+    {
+      "reservationId": "res007",
+      "userId": "user002",
+      "deskId": "desk_lib002_001",
+      "date": "2026-04-13",
+      "startTime": "11:00",
+      "duration": 4,
+      "status": "completed",
+      "checkIn": true
+    },
+    {
+      "reservationId": "res008",
+      "userId": "user003",
+      "deskId": "desk_lib001_004",
+      "date": "2026-04-12",
+      "startTime": "09:30",
+      "duration": 3,
+      "status": "cancelled",
+      "checkIn": false
+    }
+  ]
+}
+

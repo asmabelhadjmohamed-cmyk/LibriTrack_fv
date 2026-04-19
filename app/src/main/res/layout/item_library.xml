@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="64dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="20dp"
+    android:paddingEnd="16dp"
+    android:background="#1E293B">
+
+    <!-- Icône bibliothèque -->
+    <TextView
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:text="🏛️"
+        android:textSize="22sp"
+        android:gravity="center" />
+
+    <!-- Nom de la bibliothèque -->
+    <TextView
+        android:id="@+id/libraryName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textSize="15sp"
+        android:textColor="#F1F5F9"
+        android:textStyle="bold"
+        android:layout_marginStart="12dp" />
+
+    <!-- Chevron -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="›"
+        android:textSize="26sp"
+        android:textColor="#06B6D4" />
+
+</LinearLayout>
