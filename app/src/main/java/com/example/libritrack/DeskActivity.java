@@ -32,6 +32,7 @@ public class DeskActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_desk);
+        findViewById(R.id.backArrow).setOnClickListener(v -> finish());
 
         libraryId = getIntent().getStringExtra("libraryId");
         libraryName = getIntent().getStringExtra("libraryName");
@@ -87,7 +88,7 @@ public class DeskActivity extends AppCompatActivity {
             intent.putExtra("libraryId", libraryId);
             startActivity(intent);
         } else {
-            Toast.makeText(this, "Desk is not available", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Desk is currently occupied", Toast.LENGTH_SHORT).show();
         }
     }
 }

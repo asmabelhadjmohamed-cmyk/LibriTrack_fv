@@ -9,7 +9,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.libritrack.helpers.FirebaseHelper;
+import com.example.libritrack.models.User;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.ValueEventListener;
+import androidx.annotation.NonNull;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -27,10 +34,29 @@ public class MainActivity extends AppCompatActivity {
         // Check if user is logged in
         FirebaseAuth auth = FirebaseAuth.getInstance();
         if (auth.getCurrentUser() != null) {
-            startActivity(new Intent(this, LibraryActivity.class));
+            String userId = auth.getCurrentUser().getUid();
+            DatabaseReference userRef = FirebaseHelper.getUsersRef().child(userId);
+            
+            userRef.addListenerForSingleValueEvent(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot snapshot) {
+                    User user = snapshot.getValue(User.class);
+                    if (user != null && "admin".equals(user.getRole())) {
+                        startActivity(new Intent(MainActivity.this, AdminActivity.class));
+                    } else {
+                        // Default to student dashboard
+                        startActivity(new Intent(MainActivity.this, DashboardActivity.class));
+                    }
+                }
+
+                @Override
+                public void onCancelled(@NonNull DatabaseError error) {
+                    // Fail safe: go to login
+                    startActivity(new Intent(MainActivity.this, LoginActivity.class));
+                }
+            });
         } else {
             startActivity(new Intent(this, LoginActivity.class));
         }
-        finish();
     }
 }

@@ -37,18 +37,28 @@ public class DeskAdapter extends RecyclerView.Adapter<DeskAdapter.DeskViewHolder
     @Override
     public void onBindViewHolder(@NonNull DeskViewHolder holder, int position) {
         Desk desk = desks.get(position);
-        holder.deskIdText.setText(desk.getDeskId());
+        holder.deskIdText.setText(desk.getName() != null ? desk.getName() : desk.getDeskId());
 
-        switch (desk.getStatus()) {
+        // Coloriage selon l'état demandé :
+        // Green : available (#10B981)
+        // Yellow : reserved (#F59E0B)
+        // Red : occupied (#EF4444)
+        
+        String status = desk.getStatus() != null ? desk.getStatus().toLowerCase() : "free";
+        
+        switch (status) {
             case "free":
-                holder.itemView.setBackgroundColor(Color.GREEN);
-                break;
-            case "occupied":
-                holder.itemView.setBackgroundColor(Color.RED);
+            case "available":
+                holder.cardContainer.setCardBackgroundColor(android.graphics.Color.parseColor("#10B981"));
                 break;
             case "reserved":
-                holder.itemView.setBackgroundColor(Color.YELLOW);
+                holder.cardContainer.setCardBackgroundColor(android.graphics.Color.parseColor("#F59E0B"));
                 break;
+            case "occupied":
+                holder.cardContainer.setCardBackgroundColor(android.graphics.Color.parseColor("#EF4444"));
+                break;
+            default:
+                holder.cardContainer.setCardBackgroundColor(android.graphics.Color.parseColor("#334155")); // Default
         }
 
         holder.itemView.setOnClickListener(v -> listener.onDeskClick(desk));
@@ -61,10 +71,12 @@ public class DeskAdapter extends RecyclerView.Adapter<DeskAdapter.DeskViewHolder
 
     static class DeskViewHolder extends RecyclerView.ViewHolder {
         TextView deskIdText;
+        androidx.cardview.widget.CardView cardContainer;
 
         public DeskViewHolder(@NonNull View itemView) {
             super(itemView);
             deskIdText = itemView.findViewById(R.id.deskIdText);
+            cardContainer = (androidx.cardview.widget.CardView) itemView;
         }
     }
 }

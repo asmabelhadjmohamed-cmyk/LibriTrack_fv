@@ -26,24 +26,29 @@ import java.util.Locale;
 
 public class ReservationActivity extends AppCompatActivity {
     private String deskId, libraryId;
-    private DatabaseReference reservationsRef, librariesRef;
+    private DatabaseReference reservationsRef, librariesRef, desksRef;
     private FirebaseAuth auth;
     private Calendar selectedDate = Calendar.getInstance();
     private String startTime;
+    private boolean dateSelected = false;
     private int duration;
-    private int closingHour;
+    private int closingHour = 22;
+    private boolean closingHourLoaded = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_reservation);
+        findViewById(R.id.backArrow).setOnClickListener(v -> finish());
 
         deskId = getIntent().getStringExtra("deskId");
         libraryId = getIntent().getStringExtra("libraryId");
+        String libraryName = getIntent().getStringExtra("libraryName");
 
         auth = FirebaseAuth.getInstance();
         reservationsRef = FirebaseHelper.getReservationsRef();
         librariesRef = FirebaseHelper.getLibrariesRef();
+        desksRef = FirebaseHelper.getDesksRef();
 
         TextView dateText = findViewById(R.id.dateText);
         Button selectDateBtn = findViewById(R.id.selectDateBtn);
@@ -51,6 +56,12 @@ public class ReservationActivity extends AppCompatActivity {
         Button selectTimeBtn = findViewById(R.id.selectTimeBtn);
         TextView timeText = findViewById(R.id.timeText);
         Button confirmBtn = findViewById(R.id.confirmBtn);
+        TextView tvLibraryName = findViewById(R.id.tvLibraryName);
+        TextView tvDeskId = findViewById(R.id.tvDeskId);
+
+        // Display details
+        tvLibraryName.setText(libraryName != null ? libraryName : "Library");
+        tvDeskId.setText("Desk: " + deskId);
 
         // Setup duration spinner
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this,
@@ -58,10 +69,23 @@ public class ReservationActivity extends AppCompatActivity {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         durationSpinner.setAdapter(adapter);
 
-        // Load closing hour
+        // Load closing hour with safe unboxing and default
+        confirmBtn.setEnabled(false); // Disable until loaded
         librariesRef.child(libraryId).child("closingHour").get().addOnCompleteListener(task -> {
-            if (task.isSuccessful()) {
-                closingHour = task.getResult().getValue(Integer.class);
+            if (task.isSuccessful() && task.getResult().exists()) {
+                Object val = task.getResult().getValue();
+                if (val instanceof Long) {
+                    closingHour = ((Long) val).intValue();
+                } else if (val instanceof Integer) {
+                    closingHour = (Integer) val;
+                }
+                closingHourLoaded = true;
+                confirmBtn.setEnabled(true);
+            } else {
+                // If fails, use default but enable button
+                closingHour = 22;
+                closingHourLoaded = true;
+                confirmBtn.setEnabled(true);
             }
         });
 
@@ -71,6 +95,11 @@ public class ReservationActivity extends AppCompatActivity {
 
         confirmBtn.setOnClickListener(v -> {
             duration = Integer.parseInt(durationSpinner.getSelectedItem().toString());
+            if (!dateSelected) {
+                Toast.makeText(this, "Please select a date", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
             if (startTime == null) {
                 Toast.makeText(this, "Select start time", Toast.LENGTH_SHORT).show();
                 return;
@@ -80,11 +109,18 @@ public class ReservationActivity extends AppCompatActivity {
             int startHour = Integer.parseInt(parts[0]);
 
             if (startHour + duration > closingHour) {
-                Toast.makeText(this, "Invalid time: exceeds closing hour", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Invalid time: " + (startHour + duration) + " exceeds closing hour (" + closingHour + ")", Toast.LENGTH_LONG).show();
                 return;
             }
 
             // Check if user has active reservation
+            if (auth.getCurrentUser() == null) {
+                Toast.makeText(this, "User not logged in", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            confirmBtn.setEnabled(false); // Prevent multiple clicks
+
             String userId = auth.getCurrentUser().getUid();
             reservationsRef.orderByChild("userId").equalTo(userId).addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
@@ -99,14 +135,16 @@ public class ReservationActivity extends AppCompatActivity {
                     }
                     if (hasActive) {
                         Toast.makeText(ReservationActivity.this, "You already have an active reservation", Toast.LENGTH_SHORT).show();
+                        confirmBtn.setEnabled(true);
                     } else {
-                        createReservation();
+                        createReservation(confirmBtn);
                     }
                 }
 
                 @Override
                 public void onCancelled(@NonNull DatabaseError error) {
-                    Toast.makeText(ReservationActivity.this, "Error checking reservations", Toast.LENGTH_SHORT).show();
+                    confirmBtn.setEnabled(true);
+                    Toast.makeText(ReservationActivity.this, "Error checking reservations: " + error.getMessage(), Toast.LENGTH_LONG).show();
                 }
             });
         });
@@ -116,6 +154,7 @@ public class ReservationActivity extends AppCompatActivity {
         Calendar today = Calendar.getInstance();
         DatePickerDialog datePicker = new DatePickerDialog(this, (view, year, month, dayOfMonth) -> {
             selectedDate.set(year, month, dayOfMonth);
+            dateSelected = true;
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
             dateText.setText(sdf.format(selectedDate.getTime()));
         }, today.get(Calendar.YEAR), today.get(Calendar.MONTH), today.get(Calendar.DAY_OF_MONTH));
@@ -143,22 +182,44 @@ public class ReservationActivity extends AppCompatActivity {
         timePicker.show();
     }
 
-    private void createReservation() {
+    private void createReservation(Button confirmBtn) {
         String userId = auth.getCurrentUser().getUid();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
         String date = sdf.format(selectedDate.getTime());
 
         String reservationId = reservationsRef.push().getKey();
+        if (reservationId == null) {
+            Toast.makeText(this, "Failed to generate reservation ID", Toast.LENGTH_SHORT).show();
+            confirmBtn.setEnabled(true);
+            return;
+        }
+
         Reservation reservation = new Reservation(reservationId, userId, deskId, date, startTime, duration, "active", false);
 
         reservationsRef.child(reservationId).setValue(reservation)
-            .addOnCompleteListener(task -> {
-                if (task.isSuccessful()) {
-                    Toast.makeText(this, "Reservation created", Toast.LENGTH_SHORT).show();
-                    finish();
-                } else {
-                    Toast.makeText(this, "Failed to create reservation", Toast.LENGTH_SHORT).show();
-                }
-            });
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        // Update desk status to reserved
+                        if (deskId != null) {
+                            desksRef.child(deskId).child("status").setValue("reserved")
+                                    .addOnCompleteListener(deskTask -> {
+                                        if (deskTask.isSuccessful()) {
+                                            Toast.makeText(ReservationActivity.this, "Reservation created successfully", Toast.LENGTH_SHORT).show();
+                                        } else {
+                                            String err = deskTask.getException() != null ? deskTask.getException().getMessage() : "Unknown Error";
+                                            Toast.makeText(ReservationActivity.this, "Reservation created but Desk update failed: " + err + "\n(Check Firebase Rules)", Toast.LENGTH_LONG).show();
+                                        }
+                                        finish();
+                                    });
+                        } else {
+                            Toast.makeText(this, "Reservation created successfully", Toast.LENGTH_SHORT).show();
+                            finish();
+                        }
+                    } else {
+                        confirmBtn.setEnabled(true);
+                        String error = task.getException() != null ? task.getException().getMessage() : "Unknown error";
+                        Toast.makeText(this, "Failed to create reservation: " + error, Toast.LENGTH_LONG).show();
+                    }
+                });
     }
 }

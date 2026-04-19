@@ -1,11 +1,11 @@
 <resources>
-    <string name="app_name">Libritrack</string>
+    <string name="app_name">LibriTrack</string>
     <string-array name="levels_array">
         <item>Select Level</item>
         <item>Licence</item>
-        <item>Prepa</item>
-        <item>Cycle</item>
-        <item>Mastere</item>
+        <item>Cycle préparatoire</item>
+        <item>Cycle ingénieur</item>
+        <item>Master</item>
         <item>Doctorat</item>
     </string-array>
     <string-array name="duration_array">
@@ -13,5 +13,10 @@
         <item>2</item>
         <item>3</item>
         <item>4</item>
+    </string-array>
+    <string-array name="roles_array">
+        <item>Select a role</item>
+        <item>Student</item>
+        <item>Administrator</item>
     </string-array>
 </resources>

@@ -1,52 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#0f172a">
+    android:background="#0F172A">
 
-    <TextView
-        android:id="@+id/title"
-        android:layout_width="wrap_content"
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#1E293B"
+        android:paddingStart="12dp"
+        android:paddingEnd="16dp"
+        android:elevation="4sp">
+
+        <ImageView
+            android:id="@+id/backArrow"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:src="@android:drawable/ic_media_previous"
+            android:contentDescription="Back"
+            android:padding="10dp"
+            android:tint="#06B6D4"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="Choose your Seat"
+            android:textSize="18sp"
+            android:textColor="#F1F5F9"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Legend -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Library Name"
-        android:textSize="24sp"
-        android:textColor="#06b6d4"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp" />
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:padding="16dp"
+        android:background="#1E293B">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginEnd="16dp">
+            <View android:layout_width="12dp" android:layout_height="12dp" android:background="#10B981" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" Free" android:textColor="#94A3B8" android:textSize="11sp" android:layout_marginStart="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginEnd="16dp">
+            <View android:layout_width="12dp" android:layout_height="12dp" android:background="#F59E0B" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" Reserved" android:textColor="#94A3B8" android:textSize="11sp" android:layout_marginStart="4dp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <View android:layout_width="12dp" android:layout_height="12dp" android:background="#EF4444" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" Occupied" android:textColor="#94A3B8" android:textSize="11sp" android:layout_marginStart="4dp"/>
+        </LinearLayout>
+    </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/deskRecyclerView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:padding="8dp" />
 
+    <!-- Bottom Actions -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="16dp">
+        android:padding="16dp"
+        android:background="#1E293B">
 
         <Button
             android:id="@+id/backBtn"
-            android:text="Back"
-            android:backgroundTint="#06b6d4"
-            android:textColor="#0f172a"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="50dp"
             android:layout_weight="1"
-            android:layout_marginEnd="8dp" />
+            android:text="Rooms"
+            android:layout_marginEnd="8dp"
+            android:backgroundTint="#334155"
+            android:textColor="#FFFFFF" />
 
         <Button
             android:id="@+id/myReservationBtn"
-            android:text="My Reservation"
-            android:backgroundTint="#06b6d4"
-            android:textColor="#0f172a"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1" />
-
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:text="My Bookings"
+            android:backgroundTint="#06B6D4"
+            android:textColor="#0F172A" />
     </LinearLayout>
 
 </LinearLayout>

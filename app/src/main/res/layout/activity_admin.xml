@@ -3,60 +3,214 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="24dp"
     android:background="#0f172a">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Admin Panel"
-        android:textSize="24sp"
-        android:textColor="#06b6d4"
-        android:textStyle="bold"
-        android:layout_marginBottom="32dp" />
-
-    <EditText
-        android:id="@+id/deskIdInput"
-        android:hint="Desk ID"
-        android:textColor="#ffffff"
-        android:textColorHint="#888"
-        android:backgroundTint="#06b6d4"
+    <!-- Toolbar -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp" />
+        android:layout_height="64dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#1e293b"
+        android:padding="16dp">
 
-    <Spinner
-        android:id="@+id/librarySpinner"
+        <ImageView
+            android:id="@+id/backArrow"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/ic_media_previous"
+            android:padding="8dp"
+            android:tint="#06b6d4" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="LibriTrack Manager"
+            android:textSize="20sp"
+            android:textColor="#06b6d4"
+            android:textStyle="bold"
+            android:layout_marginStart="8dp" />
+
+        <ImageView
+            android:id="@+id/btnLogoutAdmin"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/ic_lock_power_off"
+            android:padding="8dp"
+            android:tint="#f87171" />
+    </LinearLayout>
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:backgroundTint="#06b6d4" />
+        android:layout_height="match_parent">
 
-    <Button
-        android:id="@+id/addDeskBtn"
-        android:text="Add Desk"
-        android:backgroundTint="#06b6d4"
-        android:textColor="#0f172a"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
 
-    <Button
-        android:id="@+id/removeDeskBtn"
-        android:text="Remove Desk"
-        android:backgroundTint="#06b6d4"
-        android:textColor="#0f172a"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="32dp" />
+            <!-- Section: Library Management -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🏢 Library Management"
+                android:textColor="#ffffff"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp" />
 
-    <Button
-        android:id="@+id/viewStatsBtn"
-        android:text="View Statistics"
-        android:backgroundTint="#06b6d4"
-        android:textColor="#0f172a"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+            <EditText
+                android:id="@+id/libNameInput"
+                android:hint="Library Name"
+                android:textColor="#ffffff"
+                android:textColorHint="#888"
+                android:backgroundTint="#06b6d4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp" />
 
+            <!-- New Multi-Level Selection -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:id="@+id/tvSelectedLevels"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="No levels selected"
+                    android:textColor="#ffffff"
+                    android:textSize="14sp"
+                    android:background="#1e293b"
+                    android:padding="8dp" />
+
+                <Button
+                    android:id="@+id/btnSelectLevels"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Select"
+                    android:backgroundTint="#06b6d4"
+                    android:textColor="#0f172a"
+                    android:textSize="12sp"
+                    android:layout_marginStart="8dp" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/libClosingHourInput"
+                android:hint="Closing Hour (ex: 18)"
+                android:textColor="#ffffff"
+                android:textColorHint="#888"
+                android:backgroundTint="#06b6d4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/addLibBtn"
+                android:text="Create Library"
+                android:backgroundTint="#06b6d4"
+                android:textColor="#0f172a"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32dp" />
+
+            <!-- Section: Table Management -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🪑 Table Management"
+                android:textColor="#ffffff"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp" />
+
+            <Spinner
+                android:id="@+id/librarySpinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="#06b6d4" />
+
+            <EditText
+                android:id="@+id/deskQuantityInput"
+                android:hint="Number of tables to add"
+                android:textColor="#ffffff"
+                android:textColorHint="#888"
+                android:backgroundTint="#06b6d4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:inputType="number" />
+
+            <Button
+                android:id="@+id/addDeskBtn"
+                android:text="Add Tables"
+                android:backgroundTint="#06b6d4"
+                android:textColor="#0f172a"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Select Table to Remove"
+                android:textColor="#94A3B8"
+                android:textSize="12sp"
+                android:layout_marginBottom="4dp" />
+
+            <Spinner
+                android:id="@+id/deskDeleteSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:backgroundTint="#f87171" />
+
+            <Button
+                android:id="@+id/removeDeskBtn"
+                android:text="Remove Selected Table"
+                android:backgroundTint="#f87171"
+                android:textColor="#0f172a"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32dp" />
+
+            <!-- Section: Reservations -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📑 Consultations"
+                android:textColor="#ffffff"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp" />
+
+            <Button
+                android:id="@+id/viewAllReservationsBtn"
+                android:text="View all reservations"
+                android:backgroundTint="#06b6d4"
+                android:textColor="#0f172a"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp" />
+
+            <TextView
+                android:id="@+id/allReservationsText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#ffffff"
+                android:textSize="14sp"
+                android:padding="12dp"
+                android:background="#1e293b" />
+
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>
 

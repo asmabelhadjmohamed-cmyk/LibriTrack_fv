@@ -6,14 +6,33 @@
     android:padding="24dp"
     android:background="#0f172a">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <!-- Barre de retour -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="My Reservation"
-        android:textSize="24sp"
-        android:textColor="#06b6d4"
-        android:textStyle="bold"
-        android:layout_marginBottom="32dp" />
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="24dp">
+
+        <ImageView
+            android:id="@+id/backArrow"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/ic_media_previous"
+            android:contentDescription="Retour"
+            android:padding="6dp"
+            android:tint="#06b6d4" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mes Réservations"
+            android:textSize="20sp"
+            android:textColor="#06b6d4"
+            android:textStyle="bold"
+            android:layout_marginStart="8dp" />
+
+    </LinearLayout>
 
     <TextView
         android:id="@+id/currentReservationText"

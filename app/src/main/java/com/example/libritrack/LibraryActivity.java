@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -29,38 +30,55 @@ public class LibraryActivity extends AppCompatActivity {
     private List<Library> libraries = new ArrayList<>();
     private ArrayAdapter<String> adapter;
     private String userLevel;
+    private ListView libraryList;
+    private Button logoutBtn, adminBtn;
+    private TextView emptyStateText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_library);
+        findViewById(R.id.backArrow).setOnClickListener(v -> finish());
 
         auth = FirebaseAuth.getInstance();
         librariesRef = FirebaseHelper.getLibrariesRef();
         usersRef = FirebaseHelper.getUsersRef();
 
-        ListView libraryList = findViewById(R.id.libraryList);
-        Button logoutBtn = findViewById(R.id.logoutBtn);
-        Button adminBtn = findViewById(R.id.adminBtn); // Add to layout
+        libraryList = findViewById(R.id.libraryList);
+        logoutBtn = findViewById(R.id.logoutBtn);
+        adminBtn = findViewById(R.id.adminBtn); 
+        emptyStateText = findViewById(R.id.emptyStateText);
 
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, new ArrayList<>());
+        adapter = new ArrayAdapter<>(this, R.layout.item_library, R.id.libraryName, new ArrayList<>());
         libraryList.setAdapter(adapter);
 
         // Get user level
+        if (auth.getCurrentUser() == null) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+
         String userId = auth.getCurrentUser().getUid();
         usersRef.child(userId).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 User user = snapshot.getValue(User.class);
                 if (user != null) {
-                    userLevel = user.getLevel();
+                    userLevel = (user.getLevel() != null ? user.getLevel() : "Licence");
+                    // Fallback mapping for old English data
+                    if ("Bachelor".equalsIgnoreCase(userLevel)) userLevel = "Licence";
+                    if ("Prepa".equalsIgnoreCase(userLevel)) userLevel = "Cycle préparatoire";
+                    if ("Cycle".equalsIgnoreCase(userLevel)) userLevel = "Cycle ingénieur";
+                    if ("Mastere".equalsIgnoreCase(userLevel)) userLevel = "Master";
+                    
                     loadLibraries();
                 }
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(LibraryActivity.this, "Failed to load user", Toast.LENGTH_SHORT).show();
+                Toast.makeText(LibraryActivity.this, "Failed to load user info", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -105,20 +123,34 @@ public class LibraryActivity extends AppCompatActivity {
                 List<String> names = new ArrayList<>();
                 for (DataSnapshot ds : snapshot.getChildren()) {
                     Library lib = ds.getValue(Library.class);
-                    if (lib != null && lib.getLevel().equals(userLevel)) {
-                        lib.setLibraryId(ds.getKey());
-                        libraries.add(lib);
-                        names.add(lib.getName());
+                    if (lib != null && lib.getLevel() != null) {
+                        String studentLevel = userLevel.trim().toLowerCase();
+                        String roomLevels = lib.getLevel().trim().toLowerCase();
+                        
+                        if (roomLevels.contains(studentLevel)) {
+                            lib.setLibraryId(ds.getKey());
+                            libraries.add(lib);
+                            names.add(lib.getName());
+                        }
                     }
                 }
                 adapter.clear();
                 adapter.addAll(names);
                 adapter.notifyDataSetChanged();
+
+                if (libraries.isEmpty()) {
+                    emptyStateText.setVisibility(View.VISIBLE);
+                    libraryList.setVisibility(View.GONE);
+                } else {
+                    emptyStateText.setVisibility(View.GONE);
+                    libraryList.setVisibility(View.VISIBLE);
+                }
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                Toast.makeText(LibraryActivity.this, "Failed to load libraries", Toast.LENGTH_SHORT).show();
+                Toast.makeText(LibraryActivity.this, "Database Error: " + error.getMessage(), Toast.LENGTH_SHORT).show();
+                android.util.Log.e("LibraryActivity", "Database Error: " + error.getMessage());
             }
         });
     }
